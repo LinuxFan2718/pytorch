@@ -2751,7 +2751,7 @@ def embedding_bag(
 
     if not weight.dim() == 2:
         raise ValueError(
-            f"weight has to be a 2D Tensor, but got Tensor of dimension {weight.dim()}"
+            f"weight must be a 2D Tensor, but got Tensor of dimension {weight.dim()}"
         )
 
     if not torch.jit.is_scripting() and input.dim() == 2 and input.is_nested:
@@ -2772,8 +2772,8 @@ def embedding_bag(
             if not torch.jit.is_scripting():
                 type_str = str(type(offsets))
             raise ValueError(
-                "if input is 2D, then offsets has to be None"
-                ", as input is treated is a mini-batch of"
+                "If input is 2D, then offsets must be None"
+                ", as input is treated as a mini-batch of"
                 " fixed length sequences. However, found "
                 f"offsets of type {type_str}"
             )
@@ -2786,12 +2786,16 @@ def embedding_bag(
             per_sample_weights = per_sample_weights.reshape(-1)
     elif input.dim() == 1:
         if offsets is None:
-            raise ValueError("offsets has to be a 1D Tensor but got None")
+            raise ValueError(
+                "offsets must be a 1D Tensor when input is 1D, but got None"
+            )
         if offsets.dim() != 1:
-            raise ValueError("offsets has to be a 1D Tensor")
+            raise ValueError(
+                f"offsets must be a 1D Tensor, but got Tensor of dimension {offsets.dim()}"
+            )
     else:
         raise ValueError(
-            f"input has to be 1D or 2D Tensor, but got Tensor of dimension {input.dim()}"
+            f"input must be a 1D or 2D Tensor, but got Tensor of dimension {input.dim()}"
         )
     if mode == "sum":
         mode_enum = 0
@@ -2809,7 +2813,7 @@ def embedding_bag(
             raise ValueError("max mode does not support sparse weights")
 
     else:
-        raise ValueError("mode has to be one of sum, mean or max")
+        raise ValueError("mode must be one of sum, mean or max")
 
     if max_norm is not None:
         # XXX: equivalent to
